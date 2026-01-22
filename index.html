@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Gaudelli | Associate Creative Director</title>
+    <meta name="description" content="Portfolio of Max Gaudelli, Associate Creative Director at Dentsu Creative.">
+    
+    <!-- Fonts: Tahoma is the classic XP font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tahoma:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- WINDOWS XP VARIABLES --- */
+        :root {
+            --xp-blue: #245DDA;
+            --xp-blue-grad-top: #0058EE;
+            --xp-blue-grad-bot: #0080EA; /* Titlebar gradient */
+            --xp-taskbar-bg: #245DDA;
+            --xp-window-bg: #ECE9D8;     /* The beige background */
+            --xp-text: #000000;
+            --xp-start-green: #388E3C;
+            --xp-red-close: #E81123;
+        }
+
+        * { box-sizing: border-box; user-select: none; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Tahoma', sans-serif;
+            background: url('https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--xp-text);
+        }
+
+        /* --- DESKTOP --- */
+        .desktop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 30px; /* Space for taskbar */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* XP icons align left */
+        }
+
+        .desktop-icons {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            height: 100%;
+            align-content: flex-start;
+            gap: 25px; /* Wider gap for larger icons */
+        }
+
+        .desktop-icon {
+            width: 85px; /* Larger container width */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid transparent;
+            padding: 5px;
+            margin-bottom: 5px;
+        }
+
+        .desktop-icon:hover {
+            background-color: rgba(0, 100, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .desktop-icon.selected {
+            background-color: rgba(0, 84, 227, 0.4);
+            border: 1px dotted rgba(255, 255, 255, 0.5);
+        }
+
+        .d-icon-img {
+            width: 48px; /* Classic XP Large Icon size */
+            height: 48px;
+            margin-bottom: 5px;
+            object-fit: contain;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.4));
+        }
+
+        .d-icon-label {
+            color: white;
+            font-size: 12px;
+            text-shadow: 1px 1px 1px black;
+            padding: 2px 4px;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .desktop-icon.selected .d-icon-label {
+            background-color: #0B61A4;
+            text-shadow: none;
+        }
+
+        /* --- WINDOWS XP WINDOWS --- */
+        .xp-window {
+            position: absolute;
+            background: var(--xp-window-bg);
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            border: 3px solid #0055E5; /* XP Blue Border */
+            border-top: none; /* Title bar handles top */
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 300px;
+            min-height: 200px;
+            animation: openWindow 0.15s ease-out;
+        }
+
+        @keyframes openWindow {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .title-bar {
+            height: 30px;
+            background: linear-gradient(to bottom, #245DDA 0%, #0058EE 10%, #0080EA 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            justify-content: space-between;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+            cursor: default;
+        }
+
+        .title-bar-text {
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            text-shadow: 1px 1px 1px #000;
+            margin-left: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .title-bar-controls {
+            display: flex;
+            gap: 2px;
+        }
+
+        .title-btn {
+            width: 21px;
+            height: 21px;
+            border: 1px solid white;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-family: sans-serif;
+            font-size: 12px;
+            background: linear-gradient(to bottom, #5480E6 0%, #1D4DB0 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+        
+        .title-btn:hover { filter: brightness(1.1); }
+        .title-btn:active { filter: brightness(0.9); box-shadow: inset 0 1px 2px rgba(0,0,0,0.3); }
+
+        .title-btn.close {
+            background: linear-gradient(to bottom, #E96956 0%, #C4290E 100%);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .window-body {
+            flex: 1;
+            background: white; /* Content area usually white in explorer */
+            margin: 2px; /* Small gap for the beige border */
+            border: 1px solid #999;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        /* XP Menubar inside window */
+        .window-menubar {
+            background: #ECE9D8;
+            padding: 2px 10px;
+            border-bottom: 1px solid #D1CFC2;
+            display: flex;
+            gap: 10px;
+            font-size: 11px;
+            color: #000;
+        }
+        .window-menubar span { cursor: pointer; }
+        .window-menubar span:hover { text-decoration: underline; color: #000080; }
+
+        /* --- LOGIN DIALOG --- */
+        .xp-dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 20000;
+        }
+        
+        .xp-dialog {
+            background: #ECE9D8;
+            border: 3px solid #0055E5;
+            border-radius: 5px;
+            width: 350px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dialog-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .dialog-buttons {
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px;
+            gap: 10px;
+            background: #ECE9D8;
+        }
+
+        .xp-btn {
+            padding: 4px 15px;
+            background: linear-gradient(to bottom, #f9f9f9 0%, #e3e3e3 100%);
+            border: 1px solid #707070;
+            border-radius: 3px;
+            font-family: 'Tahoma', sans-serif;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .xp-btn:hover { border-color: #3C7FB1; box-shadow: 0 0 2px #3C7FB1; }
+
+        /* --- TASKBAR --- */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(to bottom, #245DDA 0%, #2050C3 10%, #183C94 100%);
+            display: flex;
+            align-items: center;
+            z-index: 10000;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-right: 10px;
+        }
+
+        .start-btn {
+            height: 30px;
+            width: 100px;
+            background: linear-gradient(to bottom, #3C9F43 0%, #317D35 100%);
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 10px;
+            gap: 5px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.4);
+            cursor: pointer;
+            margin-right: 10px;
+            position: relative;
+            z-index: 10002;
+        }
+        
+        .start-btn:hover { filter: brightness(1.1); }
+        .start-btn:active { filter: brightness(0.9); box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3); }
+
+        .start-text {
+            color: white;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 16px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+        }
+
+        .task-list {
+            flex: 1;
+            display: flex;
+            gap: 3px;
+            padding: 3px 0;
+            overflow-x: auto;
+        }
+
+        .task-item {
+            width: 160px;
+            background: #3C81F3;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            gap: 5px;
+            cursor: pointer;
+            color: white;
+            font-size: 11px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: background 0.1s;
+        }
+
+        .task-item:hover { background: #5591F5; }
+        .task-item.active {
+            background: #1E52B7;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+            color: #ddd;
+        }
+
+        .system-tray {
+            background: #1178CC; /* Lighter blue tray area */
+            border-left: 1px solid #145995;
+            border-radius: 2px;
+            height: 30px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .tray-time {
+            color: white;
+            font-size: 11px;
+            text-shadow: 0 1px 0 rgba(0,0,0,0.3);
+        }
+        
+        .tray-icon {
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* --- START MENU POPUP --- */
+        .start-menu {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 300px;
+            background: white;
+            border: 1px solid #004E98;
+            border-top-right-radius: 8px;
+            border-top-left-radius: 8px;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+            display: none;
+            flex-direction: column;
+            z-index: 10001;
+        }
+        
+        .start-header {
+            background: linear-gradient(to bottom, #1562C1 0%, #1562C1 100%);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            border-top-right-radius: 7px;
+            border-top-left-radius: 7px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            border-bottom: 2px solid #E55800; /* Orange line */
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 3px;
+            border: 2px solid #D6DFF7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .start-body {
+            display: flex;
+            height: 350px;
+        }
+        
+        .start-left {
+            width: 50%;
+            background: white;
+            padding: 10px 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-right: 1px solid #D3D3D3;
+        }
+        
+        .start-right {
+            width: 50%;
+            background: #D3E5FA;
+            padding: 10px 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .start-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px;
+            font-size: 11px;
+            color: #333;
+            cursor: pointer;
+        }
+        
+        .start-item:hover {
+            background: #316AC5;
+            color: white;
+        }
+        .start-item:hover .start-icon-text { color: white; }
+
+        .start-footer {
+            height: 36px;
+            background: linear-gradient(to bottom, #397EE3 0%, #2A64C2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 10px;
+            gap: 10px;
+            border-top: 1px solid #fff;
+        }
+
+        .start-footer-btn {
+            color: white;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 3px 6px;
+        }
+        .start-footer-btn:hover { background: rgba(0,0,0,0.1); border-radius: 3px; }
+
+        /* --- CONTENT STYLES --- */
+        .content-padding { padding: 30px; }
+        
+        h1 { margin: 0 0 10px; font-size: 24px; color: #000; }
+        h2 { font-size: 18px; color: #444; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 20px;}
+        h3 { font-size: 14px; color: #666; margin: 0 0 15px; }
+        p { line-height: 1.5; font-size: 12px; margin-bottom: 15px; }
+        
+        /* Explorer Sidepanel Look for Windows */
+        .explorer-layout {
+            display: flex;
+            height: 100%;
+        }
+        .explorer-sidebar {
+            width: 180px;
+            background: linear-gradient(to bottom, #7BA2E7 0%, #6375D6 100%);
+            padding: 10px;
+            color: white;
+        }
+        .explorer-box {
+            background: white;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .explorer-header {
+            background: linear-gradient(to right, #FFF 0%, #C6D3F7 100%);
+            color: #215DC6;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .explorer-content {
+            padding: 10px;
+            background: #D6DFF7;
+        }
+        .explorer-link {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #215DC6;
+            margin-bottom: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .explorer-link:hover { text-decoration: underline; color: #428EFF; }
+        
+        .explorer-main {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Project Grid XP Style */
+        .xp-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .xp-card {
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .xp-card:hover { background: #E1E6F6; border: 1px solid #D0D7F0; border-radius: 3px; }
+        .xp-card-thumb {
+            width: 180px;
+            height: 120px;
+            background: #eee;
+            border: 1px solid #999;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .xp-card-title {
+            font-size: 11px;
+            color: #000;
+            text-align: center;
+        }
+
+        /* Music Player Winamp Style */
+        .winamp-skin {
+            background: #222;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            padding: 10px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .desktop-icons { display: flex; flex-direction: row; flex-wrap: wrap; height: auto; }
+            .xp-window { width: 100% !important; height: calc(100% - 30px) !important; top: 0 !important; left: 0 !important; border-radius: 0; border: none; }
+            .explorer-layout { flex-direction: column; }
+            .explorer-sidebar { width: 100%; height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Desktop -->
+    <div class="desktop" id="desktop">
+        <!-- Icons populated by JS -->
+        <div class="desktop-icons" id="desktop-icons"></div>
+
+        <!-- Windows Container -->
+        <div class="windows-container" id="windows-container"></div>
+    </div>
+    
+    <!-- Login Dialog -->
+    <div class="xp-dialog-overlay" id="login-overlay">
+        <div class="xp-dialog">
+            <div class="title-bar" style="border-radius:0;">
+                <div class="title-bar-text">Connect to Control Panel</div>
+                <div class="title-bar-controls">
+                    <div class="title-btn close" onclick="app.closeLogin()">X</div>
+                </div>
+            </div>
+            <div class="dialog-content">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="ph-fill ph-key" style="font-size:32px; color:#E6B92C;"></i>
+                    <span style="font-size:11px;">The server requires a password for administrative access.</span>
+                </div>
+                <div style="display:grid; grid-template-columns: 80px 1fr; gap:10px; align-items:center; font-size:11px;">
+                    <label>User name:</label>
+                    <input type="text" value="Administrator" disabled style="background:#eee; border:1px solid #ccc; padding:3px;">
+                    <label>Password:</label>
+                    <input type="password" id="login-pass" style="border:1px solid #7F9DB9; padding:3px;" onkeypress="if(event.key==='Enter') app.checkLogin()">
+                </div>
+            </div>
+            <div class="dialog-buttons">
+                <button class="xp-btn" onclick="app.checkLogin()">OK</button>
+                <button class="xp-btn" onclick="app.closeLogin()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Menu -->
+    <div class="start-menu" id="start-menu">
+        <div class="start-header">
+            <div class="user-avatar">
+                <i class="ph-fill ph-user" style="color: #bbb; font-size: 24px;"></i>
+            </div>
+            <span>Max Gaudelli</span>
+        </div>
+        <div class="start-body">
+            <div class="start-left">
+                <div class="start-item" onclick="app.openWindow('about'); app.toggleStartMenu();">
+                    <i class="ph-fill ph-user-circle" style="font-size: 24px; color: #555;"></i>
+                    <div style="display:flex; flex-direction:column;">
+                        <span style="font-weight:bold;">About Me</span>
+                        <span style="color:#888; font-size:10px;">Bio & Experience</span>
+                    </div>
+                </div>
+                <div class="start-item" onclick="app.openWindow('projects'); app.toggleStartMenu();">
+                    <i class="ph-fill ph-folder-open" style="font-size: 24px; color: #E68B2C;"></i>
+                    <div style="display:flex; flex-direction:column;">
+                        <span style="font-weight:bold;">My Projects</span>
+                        <span style="color:#888; font-size:10px;">Portfolio Work</span>
+                    </div>
+                </div>
+                <div style="flex:1"></div>
+                <div style="height:1px; background:#ddd; margin:5px 0;"></div>
+                <div class="start-item" onclick="app.requestAdmin(); app.toggleStartMenu();">
+                    <i class="ph-fill ph-gear" style="font-size: 20px; color: #555;"></i>
+                    <span>Control Panel</span>
+                </div>
+            </div>
+            <div class="start-right">
+                <div class="start-item" onclick="app.openWindow('music'); app.toggleStartMenu();">
+                    <i class="ph-fill ph-music-notes" style="font-size: 16px; color: #164392;"></i>
+                    <span>My Music</span>
+                </div>
+                <div class="start-item" onclick="app.openWindow('contact'); app.toggleStartMenu();">
+                    <i class="ph-fill ph-envelope" style="font-size: 16px; color: #164392;"></i>
+                    <span>E-mail</span>
+                </div>
+            </div>
+        </div>
+        <div class="start-footer">
+            <div class="start-footer-btn">
+                <i class="ph-fill ph-power" style="color: #E81123;"></i>
+                <span>Log Off</span>
+            </div>
+            <div class="start-footer-btn">
+                <i class="ph-fill ph-power" style="color: #E81123;"></i>
+                <span>Turn Off Computer</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+        <div class="start-btn" onclick="app.toggleStartMenu()">
+            <i class="ph-fill ph-windows-logo" style="color: white; font-size: 20px;"></i>
+            <span class="start-text">Start</span>
+        </div>
+        
+        <div class="task-list" id="task-list">
+            <!-- Active windows appear here -->
+        </div>
+
+        <div class="system-tray">
+            <i class="ph-fill ph-speaker-high tray-icon" title="Volume"></i>
+            <i class="ph-fill ph-shield-check tray-icon" title="Security"></i>
+            <span class="tray-time" id="taskbar-time">12:00 PM</span>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        // This default data is used if content.json fails to load (e.g. running locally without server)
+        const DEFAULT_DATA = {
+            "siteInfo": {
+                "name": "Max Gaudelli",
+                "title": "Associate Creative Director",
+                "tagline": "A haiku writer and a good friend with good music.",
+                "location": "Brooklyn, NY",
+                "email": "hello@maxgaudelli.com"
+            },
+            "about": {
+                "bio": "Mexican-Argentinian creative based in the United States. Currently an Associate Creative Director at Dentsu Creative New York, working with legacy brands to connect with diverse audiences.<br><br>D&AD Shift '25 Mentor, helping shape the next generation of creative talent.<br><br>My work spans General Market and Hispanic advertising, with experience across agencies in Mexico City, Buenos Aires, Tokyo, and New York.",
+                "experience": [
+                    { "role": "Associate Creative Director", "place": "Dentsu Creative NY", "year": "2024-Present" },
+                    { "role": "Senior Copywriter", "place": "Ogilvy Miami & Mexico", "year": "2022-2024" },
+                    { "role": "Copywriter", "place": "DDB New York", "year": "2022" },
+                    { "role": "Associate Copywriter", "place": "Ogilvy Tokyo", "year": "2020-2022" }
+                ]
+            },
+            "projects": [
+                {
+                    "id": "tmobile",
+                    "title": "T-Mobile Copa '24",
+                    "client": "T-Mobile",
+                    "role": "Associate Creative Director",
+                    "year": "2024",
+                    "description": "A feature spot running throughout Copa America 2024, celebrating the passion and rituals that unite soccer fans.",
+                    "mediaUrl": ""
+                },
+                {
+                    "id": "samsung",
+                    "title": "Samsung Galaxy S24",
+                    "client": "Samsung",
+                    "role": "Associate Creative Director",
+                    "year": "2024",
+                    "description": "Launch campaign for the Samsung Galaxy S24 and S24+, integrated with T-Mobile's Copa America sponsorship.",
+                    "mediaUrl": ""
+                },
+                {
+                    "id": "shibuya",
+                    "title": "Virtual Shibuya",
+                    "client": "au by KDDI",
+                    "role": "Associate Copywriter",
+                    "year": "2021",
+                    "description": "We recreated Shibuya block by block as a virtual twin.",
+                    "mediaUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4" 
+                },
+                {
+                    "id": "heineken",
+                    "title": "Heineken",
+                    "client": "Heineken",
+                    "role": "Copywriter",
+                    "year": "2023",
+                    "description": "Brand storytelling and campaign work for Heineken.",
+                    "mediaUrl": ""
+                },
+                {
+                    "id": "audi",
+                    "title": "Audi",
+                    "client": "Audi",
+                    "role": "Copywriter",
+                    "year": "2023",
+                    "description": "Automotive brand work for Audi.",
+                    "mediaUrl": ""
+                }
+            ]
+        };
+
+        // --- APP LOGIC ---
+        class WindowsXP {
+            constructor() {
+                this.windows = {};
+                this.zIndex = 100;
+                this.desktop = document.getElementById('windows-container');
+                this.taskList = document.getElementById('task-list');
+                
+                // Initialize with defaults, then try to fetch external data
+                this.siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                this.initApp(); // Run init immediately with defaults
+                
+                // Try to load external content.json
+                this.fetchContent();
+
+                // Hide Start menu on outside click
+                document.addEventListener('click', (e) => {
+                    const startMenu = document.getElementById('start-menu');
+                    const startBtn = document.querySelector('.start-btn');
+                    if (!startMenu.contains(e.target) && !startBtn.contains(e.target)) {
+                        startMenu.style.display = 'none';
+                    }
+                    
+                    // Deselect icons if clicking on desktop background
+                    if (e.target.id === 'desktop' || e.target.id === 'windows-container') {
+                        document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+                    }
+                });
+            }
+            
+            async fetchContent() {
+                try {
+                    const response = await fetch('content.json');
+                    if(response.ok) {
+                        const data = await response.json();
+                        this.siteData = data;
+                        this.initDesktopIcons(); // Refresh icons with new data
+                    }
+                } catch(e) {
+                    console.log('Using default data (content.json not found)');
+                }
+            }
+
+            initApp() {
+                this.initClock();
+                this.initDesktopIcons();
+                this.loadWallpaper();
+            }
+
+            loadWallpaper() {
+                const wp = localStorage.getItem('maxg_wallpaper');
+                if(wp) document.body.style.backgroundImage = `url('${wp}')`;
+            }
+
+            initClock() {
+                const timeDisplay = document.getElementById('taskbar-time');
+                const update = () => {
+                    const now = new Date();
+                    timeDisplay.textContent = now.toLocaleTimeString('en-US', { 
+                        hour: 'numeric', 
+                        minute: '2-digit' 
+                    });
+                };
+                setInterval(update, 1000);
+                update();
+            }
+
+            toggleStartMenu() {
+                const menu = document.getElementById('start-menu');
+                menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+            }
+
+            initDesktopIcons() {
+                const container = document.getElementById('desktop-icons');
+                container.innerHTML = ''; 
+                
+                this.createDesktopIcon('My Documents', 'folder', 'projects');
+                this.createDesktopIcon('About Me', 'text', 'about');
+                this.createDesktopIcon('My Music', 'music', 'music');
+                this.createDesktopIcon('Control Panel', 'settings', 'admin');
+                
+                // Project Icons
+                this.siteData.projects.forEach(p => {
+                    this.createDesktopIcon(p.title, 'project-file', p.id);
+                });
+            }
+
+            createDesktopIcon(label, type, action) {
+                const icon = document.createElement('div');
+                icon.className = 'desktop-icon';
+                
+                // Using REAL Windows XP Icons (PNGs)
+                let iconUrl = '';
+                
+                if(type === 'folder') iconUrl = 'https://icons.iconarchive.com/icons/cwielder/windows-xp/256/My-Documents-icon.png';
+                if(type === 'text') iconUrl = 'https://icons.iconarchive.com/icons/cwielder/windows-xp/256/Notepad-icon.png';
+                if(type === 'music') iconUrl = 'https://icons.iconarchive.com/icons/cwielder/windows-xp/256/My-Music-icon.png';
+                if(type === 'settings') iconUrl = 'https://icons.iconarchive.com/icons/cwielder/windows-xp/256/Control-Panel-icon.png';
+                // Using Windows Media Player icon for project files (video content)
+                if(type === 'project-file') iconUrl = 'https://icons.iconarchive.com/icons/thiago-silva/palm/256/Windows-Media-Player-icon.png';
+
+                icon.innerHTML = `
+                    <img src="${iconUrl}" class="d-icon-img" alt="${label}">
+                    <span class="d-icon-label">${label}</span>
+                `;
+                
+                icon.onclick = (e) => {
+                    e.stopPropagation(); // Prevent desktop click from immediately deselecting
+                    document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+                    icon.classList.add('selected');
+                };
+
+                // Check for admin action
+                if(action === 'admin') {
+                    icon.ondblclick = () => this.requestAdmin();
+                } else {
+                    icon.ondblclick = () => this.openWindow(action);
+                }
+                
+                document.getElementById('desktop-icons').appendChild(icon);
+            }
+            
+            // --- AUTH LOGIC ---
+            requestAdmin() {
+                document.getElementById('login-overlay').style.display = 'flex';
+                document.getElementById('login-pass').value = '';
+                document.getElementById('login-pass').focus();
+            }
+            
+            closeLogin() {
+                document.getElementById('login-overlay').style.display = 'none';
+            }
+            
+            checkLogin() {
+                const pass = document.getElementById('login-pass').value;
+                if(pass === 'bong') {
+                    this.closeLogin();
+                    this.openWindow('admin');
+                } else {
+                    alert('Logon failed. Please verify user name and password.');
+                    document.getElementById('login-pass').value = '';
+                }
+            }
+
+            openWindow(id) {
+                if (this.windows[id]) {
+                    this.bringToFront(id);
+                    // If minimized, restore
+                    const win = this.windows[id];
+                    win.style.display = 'flex';
+                    return;
+                }
+
+                const project = this.siteData.projects.find(p => p.id === id);
+                const win = document.createElement('div');
+                win.className = 'xp-window';
+                win.id = `win-${id}`;
+                win.style.zIndex = ++this.zIndex;
+                
+                const offsetX = 50 + (Object.keys(this.windows).length * 20);
+                const offsetY = 50 + (Object.keys(this.windows).length * 20);
+                win.style.left = `${Math.min(offsetX, window.innerWidth - 400)}px`;
+                win.style.top = `${Math.min(offsetY, window.innerHeight - 400)}px`;
+
+                // Dimensions
+                if (id === 'music') {
+                    win.style.width = '300px';
+                    win.style.height = '400px';
+                } else if (id === 'admin') {
+                    win.style.width = '700px';
+                    win.style.height = '500px';
+                } else {
+                    win.style.width = '600px';
+                    win.style.height = '450px';
+                }
+
+                const titleMap = {
+                    'about': 'About Me - Notepad',
+                    'music': 'Winamp',
+                    'contact': 'Outlook Express (Compose)',
+                    'admin': 'Control Panel',
+                    'projects': 'My Documents'
+                };
+                
+                const winTitle = project ? project.title : (titleMap[id] || id);
+                let iconClass = "ph-app-window";
+                if(id==='music') iconClass = "ph-music-note";
+                if(id==='about') iconClass = "ph-file-text";
+
+                win.innerHTML = `
+                    <div class="title-bar" id="drag-${id}">
+                        <div class="title-bar-text">
+                            <i class="ph-fill ${iconClass}"></i>
+                            ${winTitle}
+                        </div>
+                        <div class="title-bar-controls">
+                            <div class="title-btn" onclick="app.minimizeWindow('${id}')">_</div>
+                            <div class="title-btn">[]</div>
+                            <div class="title-btn close" onclick="app.closeWindow('${id}')">X</div>
+                        </div>
+                    </div>
+                    <div class="window-menubar">
+                        <span>File</span>
+                        <span>Edit</span>
+                        <span>View</span>
+                        <span>Favorites</span>
+                        <span>Tools</span>
+                        <span>Help</span>
+                    </div>
+                    <div class="window-body" id="content-${id}">
+                        ${this.getContent(id, project)}
+                    </div>
+                `;
+
+                this.desktop.appendChild(win);
+                this.windows[id] = win;
+                this.makeDraggable(win, document.getElementById(`drag-${id}`));
+                this.addTaskbarItem(id, winTitle);
+                
+                if(id === 'music') this.startVisualizer();
+                if(id === 'admin') this.initAdminLogic(win);
+            }
+
+            closeWindow(id) {
+                if(this.windows[id]) {
+                    this.windows[id].remove();
+                    delete this.windows[id];
+                    this.removeTaskbarItem(id);
+                }
+            }
+            
+            minimizeWindow(id) {
+                if(this.windows[id]) {
+                    this.windows[id].style.display = 'none';
+                    const taskItem = document.getElementById(`task-${id}`);
+                    if(taskItem) taskItem.classList.remove('active');
+                }
+            }
+
+            bringToFront(id) {
+                if(this.windows[id]) {
+                    this.windows[id].style.zIndex = ++this.zIndex;
+                    this.windows[id].style.display = 'flex';
+                    
+                    // Update Taskbar Active State
+                    document.querySelectorAll('.task-item').forEach(t => t.classList.remove('active'));
+                    const taskItem = document.getElementById(`task-${id}`);
+                    if(taskItem) taskItem.classList.add('active');
+                }
+            }
+            
+            addTaskbarItem(id, title) {
+                const item = document.createElement('div');
+                item.className = 'task-item active';
+                item.id = `task-${id}`;
+                item.innerHTML = `<i class="ph-fill ph-app-window"></i> <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${title}</span>`;
+                item.onclick = () => this.bringToFront(id);
+                this.taskList.appendChild(item);
+                
+                // Deactivate others
+                document.querySelectorAll('.task-item').forEach(t => {
+                    if(t.id !== `task-${id}`) t.classList.remove('active');
+                });
+            }
+            
+            removeTaskbarItem(id) {
+                const item = document.getElementById(`task-${id}`);
+                if(item) item.remove();
+            }
+
+            getVideoEmbed(url) {
+                if (!url) return null;
+                if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                    const videoId = url.split('v=')[1] || url.split('/').pop();
+                    const cleanId = videoId ? videoId.split('&')[0] : null;
+                    if(cleanId) return `<iframe src="https://www.youtube.com/embed/${cleanId}" allowfullscreen width="100%" height="300" frameborder="0"></iframe>`;
+                }
+                return null;
+            }
+
+            getContent(id, project) {
+                if (project) {
+                    const embed = this.getVideoEmbed(project.mediaUrl);
+                    return `
+                        <div class="explorer-layout">
+                            <div class="explorer-sidebar">
+                                <div class="explorer-box">
+                                    <div class="explorer-header">
+                                        <span>File Tasks</span>
+                                        <span>^</span>
+                                    </div>
+                                    <div class="explorer-content">
+                                        <div class="explorer-link"><i class="ph-fill ph-arrow-fat-right"></i> Play Video</div>
+                                        <div class="explorer-link"><i class="ph-fill ph-arrow-fat-right"></i> View Details</div>
+                                    </div>
+                                </div>
+                                <div class="explorer-box">
+                                    <div class="explorer-header">
+                                        <span>Details</span>
+                                        <span>^</span>
+                                    </div>
+                                    <div class="explorer-content" style="font-size:10px; color:#444;">
+                                        <b>${project.client}</b><br>
+                                        ${project.role}<br>
+                                        Date: ${project.year}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="explorer-main">
+                                <h1>${project.title}</h1>
+                                ${embed ? `<div style="background:black; padding:10px; border:1px solid #999; margin-bottom:20px;">${embed}</div>` : ''}
+                                <div style="background:white; padding:15px; border:1px solid #ddd; font-family: 'Tahoma', sans-serif; font-size:12px;">
+                                    <p>${project.description.replace(/\n/g, '<br>')}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if(id === 'projects') {
+                    return `
+                        <div class="explorer-layout">
+                            <div class="explorer-sidebar">
+                                <div class="explorer-box">
+                                    <div class="explorer-header">Tasks</div>
+                                    <div class="explorer-content">
+                                        <div class="explorer-link">Make a new folder</div>
+                                        <div class="explorer-link">Share this folder</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="explorer-main">
+                                <div class="xp-grid">
+                                    ${this.siteData.projects.map(p => `
+                                        <div class="xp-card" onclick="app.openWindow('${p.id}')">
+                                            <div class="xp-card-thumb">
+                                                <i class="ph-fill ph-file-video" style="font-size:48px; color:#aaa;"></i>
+                                            </div>
+                                            <div class="xp-card-title">${p.title}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if(id === 'about') {
+                    return `
+                        <div style="padding:20px; font-family:'Courier New', monospace;">
+                            <h1>${this.siteData.siteInfo.name}</h1>
+                            <p>${this.siteData.about.bio}</p>
+                            <hr style="border:0; border-bottom:1px dashed #000; margin:20px 0;">
+                            <h3>EXPERIENCE_LOG.TXT</h3>
+                            ${this.siteData.about.experience.map(job => `
+                                <div style="margin-bottom: 10px;">
+                                    [${job.year}] ${job.role} @ ${job.place}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+                
+                if(id === 'admin') {
+                    // CMS styled as Control Panel
+                    return `
+                        <div class="explorer-layout">
+                            <div class="explorer-sidebar">
+                                <div class="explorer-box">
+                                    <div class="explorer-header">Control Panel</div>
+                                    <div class="explorer-content">
+                                        <div class="explorer-link">Switch to Category View</div>
+                                    </div>
+                                </div>
+                                <div class="explorer-box">
+                                    <div class="explorer-header">See Also</div>
+                                    <div class="explorer-content">
+                                        <div class="explorer-link">Windows Update</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="explorer-main" style="background:#fff;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ccc; padding-bottom:10px; margin-bottom:10px;">
+                                    <div style="display:flex; gap:10px;">
+                                        <button onclick="document.getElementById('cms-editor').style.display='none'; document.getElementById('cms-list').style.display='block';">All Projects</button>
+                                        <button onclick="document.getElementById('cms-editor').style.display='block'; document.getElementById('cms-list').style.display='none';">+ Add New</button>
+                                    </div>
+                                    <button onclick="app.exportData()" style="font-weight:bold; color:green;">Export Configuration</button>
+                                </div>
+                                
+                                <div id="cms-list">
+                                    <h3>Pick a task...</h3>
+                                    <div id="cms-project-list" style="display:flex; flex-direction:column; gap:5px;"></div>
+                                </div>
+                                
+                                <div id="cms-editor" style="display:none;">
+                                    <h3>Edit Properties</h3>
+                                    <input type="hidden" id="edit-id">
+                                    <label>Title:</label><br>
+                                    <input type="text" id="edit-title" style="width:100%; margin-bottom:10px;"><br>
+                                    <label>Client:</label><br>
+                                    <input type="text" id="edit-client" style="width:100%; margin-bottom:10px;"><br>
+                                    <label>Description:</label><br>
+                                    <textarea id="edit-desc" style="width:100%; height:100px; margin-bottom:10px;"></textarea><br>
+                                    <button id="cms-save-btn">Apply Changes</button>
+                                    <button id="cms-delete-btn" style="color:red">Delete</button>
+                                </div>
+
+                                <hr>
+                                <h3>Display Properties</h3>
+                                <p>Desktop Background:</p>
+                                <input type="file" id="admin-wallpaper-upload">
+                                <button id="admin-wallpaper-save">Apply</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if(id === 'music') {
+                    return `
+                        <div class="winamp-skin">
+                            <div style="background:#000; color:#0f0; border:1px inset #555; padding:5px; margin-bottom:10px;">
+                                01. CREATIVITY FLOW - AMBIENT MIX<br>
+                                <span style="font-size:10px">128kbps stereo 44.1kHz</span>
+                            </div>
+                            <canvas id="visualizer-canvas" style="flex:1; background:#000; border:1px solid #444; margin-bottom:10px;"></canvas>
+                            <div style="display:flex; justify-content:space-between;">
+                                <button>&lt;&lt;</button>
+                                <button>PLAY</button>
+                                <button>PAUSE</button>
+                                <button>STOP</button>
+                                <button>&gt;&gt;</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                return `<div style="padding:20px">Content not found.</div>`;
+            }
+            
+            exportData() {
+                const dataStr = JSON.stringify(this.siteData, null, 2);
+                navigator.clipboard.writeText(dataStr).then(() => {
+                    alert("Configuration copied to clipboard! Paste this into content.json in your GitHub repository.");
+                });
+            }
+
+            initAdminLogic(win) {
+                const list = win.querySelector('#cms-project-list');
+                const editor = win.querySelector('#cms-editor');
+                const listContainer = win.querySelector('#cms-list');
+                
+                // Wallpaper
+                const wpUpload = win.querySelector('#admin-wallpaper-upload');
+                const wpSave = win.querySelector('#admin-wallpaper-save');
+                if(wpSave) {
+                    wpSave.onclick = () => {
+                        if(wpUpload.files && wpUpload.files[0]) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                localStorage.setItem('maxg_wallpaper', e.target.result);
+                                document.body.style.backgroundImage = `url('${e.target.result}')`;
+                            };
+                            reader.readAsDataURL(wpUpload.files[0]);
+                        }
+                    }
+                }
+
+                // CMS Fields
+                const fId = win.querySelector('#edit-id');
+                const fTitle = win.querySelector('#edit-title');
+                const fClient = win.querySelector('#edit-client');
+                const fDesc = win.querySelector('#edit-desc');
+                const btnSave = win.querySelector('#cms-save-btn');
+                const btnDelete = win.querySelector('#cms-delete-btn');
+                
+                let currentId = null;
+
+                const renderList = () => {
+                    list.innerHTML = '';
+                    this.siteData.projects.forEach(p => {
+                        const row = document.createElement('div');
+                        row.style.cssText = "padding:5px; border:1px solid #ddd; background:#f9f9f9; cursor:pointer;";
+                        row.innerHTML = `<i class="ph-fill ph-pencil"></i> <b>${p.title}</b>`;
+                        row.onclick = () => {
+                            currentId = p.id;
+                            fId.value = p.id;
+                            fTitle.value = p.title;
+                            fClient.value = p.client;
+                            fDesc.value = p.description;
+                            editor.style.display = 'block';
+                            listContainer.style.display = 'none';
+                        };
+                        list.appendChild(row);
+                    });
+                };
+                
+                btnSave.onclick = () => {
+                    if(!currentId) {
+                        // New
+                        const newId = 'proj_' + Date.now();
+                        this.siteData.projects.push({
+                            id: newId,
+                            title: fTitle.value || 'New Project',
+                            client: fClient.value || 'Client',
+                            description: fDesc.value || '',
+                            role: 'Creative',
+                            year: '2024',
+                            mediaUrl: ''
+                        });
+                    } else {
+                        // Edit
+                        const idx = this.siteData.projects.findIndex(x => x.id === currentId);
+                        if(idx > -1) {
+                            this.siteData.projects[idx].title = fTitle.value;
+                            this.siteData.projects[idx].client = fClient.value;
+                            this.siteData.projects[idx].description = fDesc.value;
+                        }
+                    }
+                    // Since we are now "Github aligned", we don't just save to local storage (optional)
+                    // But we still save to memory so the user sees changes immediately
+                    this.initDesktopIcons(); 
+                    renderList();
+                    editor.style.display = 'none';
+                    listContainer.style.display = 'block';
+                    currentId = null;
+                };
+
+                btnDelete.onclick = () => {
+                     if(currentId && confirm('Delete?')) {
+                        this.siteData.projects = this.siteData.projects.filter(x => x.id !== currentId);
+                        this.initDesktopIcons();
+                        renderList();
+                        editor.style.display = 'none';
+                        listContainer.style.display = 'block';
+                     }
+                };
+
+                renderList();
+            }
+
+            makeDraggable(element, handle) {
+                let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+                handle.onmousedown = dragMouseDown;
+                element.onmousedown = () => this.bringToFront(element.id.replace('win-', ''));
+
+                function dragMouseDown(e) {
+                    e.preventDefault();
+                    pos3 = e.clientX;
+                    pos4 = e.clientY;
+                    document.onmouseup = closeDragElement;
+                    document.onmousemove = elementDrag;
+                }
+                function elementDrag(e) {
+                    e.preventDefault();
+                    pos1 = pos3 - e.clientX;
+                    pos2 = pos4 - e.clientY;
+                    pos3 = e.clientX;
+                    pos4 = e.clientY;
+                    element.style.top = (element.offsetTop - pos2) + "px";
+                    element.style.left = (element.offsetLeft - pos1) + "px";
+                }
+                function closeDragElement() {
+                    document.onmouseup = null;
+                    document.onmousemove = null;
+                }
+            }
+            
+            startVisualizer() {
+                // Simplified Visualizer for Winamp style
+                const canvas = document.getElementById('visualizer-canvas');
+                if(!canvas) return;
+                const ctx = canvas.getContext('2d');
+                
+                const animate = () => {
+                    if(!document.getElementById('visualizer-canvas')) return;
+                    const w = canvas.width = canvas.offsetWidth;
+                    const h = canvas.height = canvas.offsetHeight;
+                    
+                    ctx.fillStyle = '#000';
+                    ctx.fillRect(0,0,w,h);
+                    
+                    ctx.fillStyle = '#0f0';
+                    for(let i=0; i<w; i+=5) {
+                        const barH = Math.random() * h;
+                        ctx.fillRect(i, h-barH, 3, barH);
+                    }
+                    requestAnimationFrame(animate);
+                };
+                animate();
+            }
+        }
+
+        const app = new WindowsXP();
+    </script>
+</body>
+</html>

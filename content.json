@@ -1,0 +1,65 @@
+{
+  "siteInfo": {
+    "name": "Max Gaudelli",
+    "title": "Associate Creative Director",
+    "tagline": "A haiku writer and a good friend with good music.",
+    "location": "Brooklyn, NY",
+    "email": "hello@maxgaudelli.com"
+  },
+  "about": {
+    "bio": "Mexican-Argentinian creative based in the United States. Currently an Associate Creative Director at Dentsu Creative New York, working with legacy brands to connect with diverse audiences.<br><br>D&AD Shift '25 Mentor, helping shape the next generation of creative talent.<br><br>My work spans General Market and Hispanic advertising, with experience across agencies in Mexico City, Buenos Aires, Tokyo, and New York.",
+    "experience": [
+      { "role": "Associate Creative Director", "place": "Dentsu Creative NY", "year": "2024-Present" },
+      { "role": "Senior Copywriter", "place": "Ogilvy Miami & Mexico", "year": "2022-2024" },
+      { "role": "Copywriter", "place": "DDB New York", "year": "2022" },
+      { "role": "Associate Copywriter", "place": "Ogilvy Tokyo", "year": "2020-2022" }
+    ]
+  },
+  "projects": [
+    {
+      "id": "tmobile",
+      "title": "T-Mobile Copa '24",
+      "client": "T-Mobile",
+      "role": "Associate Creative Director",
+      "year": "2024",
+      "description": "A feature spot running throughout Copa America 2024, celebrating the passion and rituals that unite soccer fans.",
+      "mediaUrl": ""
+    },
+    {
+      "id": "samsung",
+      "title": "Samsung Galaxy S24",
+      "client": "Samsung",
+      "role": "Associate Creative Director",
+      "year": "2024",
+      "description": "Launch campaign for the Samsung Galaxy S24 and S24+, integrated with T-Mobile's Copa America sponsorship.",
+      "mediaUrl": ""
+    },
+    {
+      "id": "shibuya",
+      "title": "Virtual Shibuya",
+      "client": "au by KDDI",
+      "role": "Associate Copywriter",
+      "year": "2021",
+      "description": "We recreated Shibuya block by block as a virtual twin.",
+      "mediaUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4" 
+    },
+    {
+      "id": "heineken",
+      "title": "Heineken",
+      "client": "Heineken",
+      "role": "Copywriter",
+      "year": "2023",
+      "description": "Brand storytelling and campaign work for Heineken.",
+      "mediaUrl": ""
+    },
+    {
+      "id": "audi",
+      "title": "Audi",
+      "client": "Audi",
+      "role": "Copywriter",
+      "year": "2023",
+      "description": "Automotive brand work for Audi.",
+      "mediaUrl": ""
+    }
+  ]
+}
